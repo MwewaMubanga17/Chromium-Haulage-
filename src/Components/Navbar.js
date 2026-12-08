@@ -4,37 +4,25 @@ import React from "react";
 function Navbar() {
   return (
     <div>
-      <nav className="navbar navbar-expand-lg navbar-dark">
-        <a className="navbar-brand" href="#">Navbar</a>
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-toggle="collapse"
-          data-target="#navbarNav"
-          aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
+      <nav className="navbar navbar-expand navbar-dark">
+        <a className="navbar-brand" href="#">CHROMIUM HAULAGE</a>
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav">
             <li className="nav-item active">
-              <a className="nav-link" href="#"> Home <span class="sr-only">(current)</span>
-              </a>
+              <a className="nav-link" href="/home"> Home</a>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#">
+              <a className="nav-link" href="#who-we-are">
                 Who we are
               </a>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#">
-                What we can do for you 
+              <a className="nav-link" href="#services">
+                Services
               </a>
             </li>
             <li className="nav-item">
-              <a className="nav-link disabled" href="#">
+              <a className="nav-link" href="#pricing">
                 Pricing 
               </a>
             </li>
