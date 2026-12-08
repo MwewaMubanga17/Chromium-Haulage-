@@ -6,7 +6,6 @@ function Navbar() {
     <div>
       <nav className="navbar navbar-expand navbar-dark">
         <a className="navbar-brand" href="#">CHROMIUM HAULAGE</a>
-        <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav">
             <li className="nav-item active">
               <a className="nav-link" href="/home"> Home</a>
@@ -27,7 +26,6 @@ function Navbar() {
               </a>
             </li>
           </ul>
-        </div>
       </nav>
     </div>
   );
