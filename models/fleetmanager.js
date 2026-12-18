@@ -1,4 +1,4 @@
-import mongoose from 'momgoose';
+import mongoose from 'mongoose';
 
 const { Schema } = mongoose;
 
@@ -45,4 +45,4 @@ const fleetManagerSchema = new Schema(
 );
 
 const FleetManager = mongoose.model("FleetManager", fleetManagerSchema)
-export default fleetmanager;
+export default FleetManager;

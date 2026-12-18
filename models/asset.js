@@ -4,9 +4,11 @@ const { Schema } = mongoose;
 
 const assetSchema = new Schema(
   {
-    name: {type: String, required: true, trim: true},
-    email: {type: String, required: true, trim: true},
-    password: {type: String, required:true},
+    fleetManager: {
+      type: Schema.Types.ObjectId,
+      ref: "FleetManager",
+      required: false,
+    },
     vehicle: { type: String, required: true, trim: true },
     payload: { type: String, required: true, trim: true },
     type: { type: String, required: true, trim: true },
