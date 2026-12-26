@@ -1,57 +1,35 @@
-import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./Components/Navbar";
+import Homescreen from "./Screens/Homescreen";
 import PartnerRegistrationForm from "./Components/PartnerRegistrationForm";
 import UserRegistrationForm from "./Components/UserRegistrationForm";
 import "./App.css";
 
 function App() {
-  // Switch between "customer" (User) and "fleet_manager" (Partner) views
-  const [activeView, setActiveView] = useState("customer");
-
   return (
-    <div className="App min-vh-100" style={{ backgroundColor: "#0b0f17" }}>
-      <Navbar />
+    <BrowserRouter>
+      <div className="App min-vh-100" style={{ backgroundColor: "#0b0f17" }}>
+        <Navbar />
 
-      {/* Role Switcher Bar so you can test both Customer & Fleet Manager forms */}
-      <div className="container pt-4">
-        <div
-          className="d-inline-flex p-1 rounded-3"
-          style={{
-            backgroundColor: "#141923",
-            border: "1px solid rgba(148, 163, 184, 0.16)",
-          }}
-        >
-          <button
-            type="button"
-            className={`btn btn-sm px-3 fw-semibold ${
-              activeView === "customer" ? "btn-warning text-dark" : "text-light"
-            }`}
-            onClick={() => setActiveView("customer")}
-          >
-            Hire Equipment
-          </button>
-
-          <button
-            type="button"
-            className={`btn btn-sm px-3 fw-semibold ${
-              activeView === "fleet_manager"
-                ? "btn-warning text-dark"
-                : "text-light"
-            }`}
-            onClick={() => setActiveView("fleet_manager")}
-          >
-            List Equipment
-          </button>
-        </div>
+        <Routes>
+          <Route path="/" element={<Homescreen />} />
+          <Route path="/register/customer" element={<UserRegistrationForm />} />
+          <Route
+            path="/register/partner"
+            element={<PartnerRegistrationForm />}
+          />
+          <Route
+            path="/services"
+            element={
+              <div className="container py-5 text-center text-light">
+                <h2 className="fw-semibold">Services</h2>
+                <p>From fleet management to equipment hire, Chromium Haulage has you covered.</p>
+              </div>
+            }
+          />
+        </Routes>
       </div>
-
-      {/* Render the selected registration component */}
-      {activeView === "customer" ? (
-        <UserRegistrationForm />
-      ) : (
-        <PartnerRegistrationForm />
-      )}
-    </div>
+    </BrowserRouter>
   );
 }
 
